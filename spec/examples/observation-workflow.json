@@ -1,0 +1,15 @@
+{
+  "id": "public-registry-search",
+  "version": "1.0.0",
+  "recordType": "public-registry-record",
+  "startUri": "https://registry.example/search",
+  "allowedHosts": ["registry.example"],
+  "inputs": [
+    {
+      "name": "registration-number",
+      "matchHints": ["registration", "identifier"],
+      "excludedHints": ["captcha", "otp", "password"]
+    }
+  ],
+  "humanChallengeMode": "humanRequired"
+}

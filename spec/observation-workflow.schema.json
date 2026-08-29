@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openmsa.dev/schemas/observation-workflow.schema.json",
+  "title": "ObservationWorkflowRule",
+  "description": "A data-only rule for collecting a public observation without scripting protected inputs.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "version", "recordType", "startUri", "allowedHosts", "inputs", "humanChallengeMode"],
+  "properties": {
+    "id": { "$ref": "#/$defs/identifier" },
+    "version": { "type": "string", "minLength": 1, "maxLength": 32 },
+    "recordType": { "$ref": "#/$defs/identifier" },
+    "startUri": { "type": "string", "format": "uri", "pattern": "^https://" },
+    "allowedHosts": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1, "maxLength": 253 }
+    },
+    "inputs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "matchHints"],
+        "properties": {
+          "name": { "$ref": "#/$defs/identifier" },
+          "matchHints": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1, "maxLength": 128 }
+          },
+          "excludedHints": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1, "maxLength": 128 }
+          }
+        }
+      }
+    },
+    "humanChallengeMode": { "enum": ["notPresent", "humanRequired"] }
+  },
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9._-]+$"
+    }
+  }
+}
