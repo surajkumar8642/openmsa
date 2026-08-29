@@ -60,6 +60,10 @@ sequenceDiagram
 - **Local policy and local index** – per-space policy + fast indexed lookup.
 - **Write-only inbox** – external users can deposit, but cannot enumerate/read deposited objects.
 
+## Safe observation workflows
+
+The repository includes a small, data-only [public-observation workflow rule](docs/observation-workflows.md) and validator. It is a starter surface for contributors building allow-listed public-registry collectors while keeping CAPTCHA/OTP/password interaction strictly human-controlled.
+
 ## API
 
 Example API in this repository:
